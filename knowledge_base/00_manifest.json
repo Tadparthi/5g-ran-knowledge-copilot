@@ -1,0 +1,107 @@
+{
+  "name": "GNT Telecom Engineering Playbook",
+  "version": "0.1.0",
+  "created_for": "Global Network Twin RAG knowledge base",
+  "recommended_chunking": {
+    "strategy": "markdown_heading_splitter",
+    "target_tokens": "600-1200",
+    "preserve_metadata": true
+  },
+  "documents": [
+    {
+      "file": "README.md",
+      "title": "README",
+      "type": "markdown",
+      "rag_use": "reference"
+    },
+    {
+      "file": "01_kpi_dictionary.md",
+      "title": "GNT KPI Dictionary",
+      "type": "markdown",
+      "rag_use": "reference"
+    },
+    {
+      "file": "02_troubleshooting_playbook.md",
+      "title": "GNT Troubleshooting Playbook",
+      "type": "markdown",
+      "rag_use": "reference"
+    },
+    {
+      "file": "03_oran_policy_guardrails.md",
+      "title": "O-RAN Policy Guardrails",
+      "type": "markdown",
+      "rag_use": "reference"
+    },
+    {
+      "file": "04_capacity_bound_guide.md",
+      "title": "Capacity-Bound Cell Guide",
+      "type": "markdown",
+      "rag_use": "reference"
+    },
+    {
+      "file": "05_rf_coverage_interference_guide.md",
+      "title": "RF Coverage and Interference Guide",
+      "type": "markdown",
+      "rag_use": "reference"
+    },
+    {
+      "file": "06_mobility_handover_guide.md",
+      "title": "Mobility and Handover Guide",
+      "type": "markdown",
+      "rag_use": "reference"
+    },
+    {
+      "file": "07_rach_accessibility_guide.md",
+      "title": "RACH and Accessibility Guide",
+      "type": "markdown",
+      "rag_use": "reference"
+    },
+    {
+      "file": "08_pucch_ul_control_guide.md",
+      "title": "PUCCH and Uplink Control Guide",
+      "type": "markdown",
+      "rag_use": "reference"
+    },
+    {
+      "file": "09_agent_response_templates.md",
+      "title": "GNT Agent Response Templates",
+      "type": "markdown",
+      "rag_use": "reference"
+    }
+  ],
+  "routing_hints": {
+    "capacity_bound": [
+      "01_kpi_dictionary.md",
+      "02_troubleshooting_playbook.md",
+      "04_capacity_bound_guide.md",
+      "03_oran_policy_guardrails.md"
+    ],
+    "rf_quality_limited": [
+      "01_kpi_dictionary.md",
+      "02_troubleshooting_playbook.md",
+      "05_rf_coverage_interference_guide.md",
+      "03_oran_policy_guardrails.md"
+    ],
+    "mobility_degradation": [
+      "01_kpi_dictionary.md",
+      "02_troubleshooting_playbook.md",
+      "06_mobility_handover_guide.md",
+      "03_oran_policy_guardrails.md"
+    ],
+    "accessibility_or_rach_degradation": [
+      "01_kpi_dictionary.md",
+      "02_troubleshooting_playbook.md",
+      "07_rach_accessibility_guide.md",
+      "03_oran_policy_guardrails.md"
+    ],
+    "ul_control_congestion": [
+      "01_kpi_dictionary.md",
+      "02_troubleshooting_playbook.md",
+      "08_pucch_ul_control_guide.md",
+      "03_oran_policy_guardrails.md"
+    ],
+    "response_formatting": [
+      "09_agent_response_templates.md"
+    ]
+  }
+}

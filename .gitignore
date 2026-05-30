@@ -1,0 +1,25 @@
+﻿__pycache__/
+*.pyc
+.venv/
+.env
+.git/
+.ipynb_checkpoints/
+.DS_Store
+
+# Local artifacts / generated files
+*.zip
+vector_store/
+artifacts/evals/
+artifacts/local_vector_index.json
+artifacts/chunks_preview.jsonl
+artifacts/chunks_summary.csv
+
+# AWS local deployment files generated during CLI setup
+ecs-task-definition.json
+ecs-dashboard-task-definition.json
+ecs-task-execution-trust-policy.json
+telecom-rag-ecs-trust-policy.json
+
+# OS / editor
+.vscode/
+.idea/

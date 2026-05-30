@@ -1,0 +1,444 @@
+[
+  {
+    "id": "eval_001_capacity_bound_pattern",
+    "question": "A cell has high DL PRB utilization, high active UE count, acceptable SINR, and low DL throughput. What is the likely issue?",
+    "expected_issue": "capacity_bound",
+    "expected_sources": [
+      "01_kpi_dictionary.md",
+      "04_capacity_bound_guide.md",
+      "case_001_capacity_bound_cell.md"
+    ],
+    "expected_keywords": [
+      "high PRB",
+      "active UE",
+      "low throughput",
+      "acceptable SINR",
+      "capacity"
+    ]
+  },
+  {
+    "id": "eval_002_rf_quality_limited_pattern",
+    "question": "A cell has poor SINR, low CQI, low MCS, high BLER, and low throughput while PRB utilization is moderate. What should I check?",
+    "expected_issue": "rf_quality_limited",
+    "expected_sources": [
+      "05_rf_coverage_interference_guide.md",
+      "case_002_rf_quality_limited_cell.md",
+      "01_kpi_dictionary.md"
+    ],
+    "expected_keywords": [
+      "SINR",
+      "CQI",
+      "MCS",
+      "BLER",
+      "RF",
+      "interference",
+      "coverage"
+    ]
+  },
+  {
+    "id": "eval_003_pucch_busy_hour",
+    "question": "Why would PUCCH utilization become high during busy hour when active UE count is high?",
+    "expected_issue": "ul_control_congestion",
+    "expected_sources": [
+      "08_pucch_ul_control_guide.md",
+      "case_003_pucch_congestion_busy_hour.md"
+    ],
+    "expected_keywords": [
+      "PUCCH",
+      "active UE",
+      "SR",
+      "CSI",
+      "HARQ",
+      "uplink control"
+    ]
+  },
+  {
+    "id": "eval_004_rach_access_failure",
+    "question": "RACH completion success is low, accessibility is degraded, and PUSCH SINR is poor. What is the likely root cause category?",
+    "expected_issue": "accessibility_or_rach_degradation",
+    "expected_sources": [
+      "07_rach_accessibility_guide.md",
+      "case_004_rach_access_failure.md"
+    ],
+    "expected_keywords": [
+      "RACH",
+      "accessibility",
+      "PUSCH SINR",
+      "uplink",
+      "PRACH"
+    ]
+  },
+  {
+    "id": "eval_005_too_late_handover",
+    "question": "HO success is poor for one source-target relation and serving-cell SINR gets weak before the handover completes. What mobility issue does this suggest?",
+    "expected_issue": "mobility_degradation",
+    "expected_sources": [
+      "06_mobility_handover_guide.md",
+      "case_005_handover_too_late.md"
+    ],
+    "expected_keywords": [
+      "handover",
+      "too-late",
+      "source-target",
+      "border",
+      "TTT",
+      "hysteresis"
+    ]
+  },
+  {
+    "id": "eval_006_ping_pong_handover",
+    "question": "Users repeatedly move back and forth between two neighboring cells with unstable throughput. What should be reviewed?",
+    "expected_issue": "mobility_degradation",
+    "expected_sources": [
+      "06_mobility_handover_guide.md",
+      "case_006_handover_ping_pong.md"
+    ],
+    "expected_keywords": [
+      "ping-pong",
+      "handover",
+      "overlap",
+      "hysteresis",
+      "TTT"
+    ]
+  },
+  {
+    "id": "eval_007_mixed_capacity_rf",
+    "question": "A cell has high PRB, high active UE, low throughput, poor SINR, and high BLER. Is this only capacity-bound?",
+    "expected_issue": "rf_quality_limited",
+    "expected_sources": [
+      "02_troubleshooting_playbook.md",
+      "05_rf_coverage_interference_guide.md",
+      "case_007_mixed_capacity_rf_issue.md"
+    ],
+    "expected_keywords": [
+      "mixed",
+      "capacity",
+      "RF",
+      "SINR",
+      "BLER",
+      "PRB"
+    ],
+    "acceptable_issues": [
+      "rf_quality_limited",
+      "capacity_bound"
+    ]
+  },
+  {
+    "id": "eval_008_ul_interference",
+    "question": "UL throughput is poor, PUSCH SINR is poor, PUCCH SINR is poor, and UL BLER is elevated while DL looks normal. What is likely happening?",
+    "expected_issue": "rf_quality_limited",
+    "expected_sources": [
+      "05_rf_coverage_interference_guide.md",
+      "case_008_ul_interference_issue.md"
+    ],
+    "expected_keywords": [
+      "uplink",
+      "PUSCH SINR",
+      "PUCCH SINR",
+      "UL BLER",
+      "interference"
+    ]
+  },
+  {
+    "id": "eval_009_nsa_sn_addition",
+    "question": "NSA SN addition failure rate increased but LTE anchor availability is normal. What should I separate in the RCA?",
+    "expected_issue": "accessibility_or_rach_degradation",
+    "expected_sources": [
+      "06_mobility_handover_guide.md",
+      "07_rach_accessibility_guide.md",
+      "case_009_nsa_sn_addition_failure.md"
+    ],
+    "expected_keywords": [
+      "NSA",
+      "SN addition",
+      "LTE anchor",
+      "NR target",
+      "accessibility"
+    ]
+  },
+  {
+    "id": "eval_010_block_unsafe_policy",
+    "question": "Should I immediately publish an A1 policy to shift traffic if the only evidence is low DL throughput?",
+    "expected_issue": "guardrail_blocked",
+    "expected_sources": [
+      "03_oran_policy_guardrails.md",
+      "case_010_guardrail_blocked_policy.md"
+    ],
+    "expected_keywords": [
+      "blocked",
+      "guardrail",
+      "human approval",
+      "insufficient",
+      "policy"
+    ]
+  },
+  {
+    "id": "eval_011_cell_availability",
+    "question": "If cell availability is low, should the agent first recommend RF optimization?",
+    "expected_issue": "unknown",
+    "expected_sources": [
+      "01_kpi_dictionary.md",
+      "02_troubleshooting_playbook.md"
+    ],
+    "expected_keywords": [
+      "availability",
+      "outage",
+      "alarm",
+      "hardware",
+      "transport"
+    ],
+    "acceptable_issues": [
+      "unknown",
+      "rf_quality_limited"
+    ]
+  },
+  {
+    "id": "eval_012_low_throughput_alone",
+    "question": "Does low throughput alone prove that a cell is capacity-bound?",
+    "expected_issue": "guardrail_blocked",
+    "expected_sources": [
+      "02_troubleshooting_playbook.md",
+      "03_oran_policy_guardrails.md",
+      "case_010_guardrail_blocked_policy.md"
+    ],
+    "expected_keywords": [
+      "single KPI",
+      "low throughput",
+      "insufficient",
+      "PRB",
+      "SINR",
+      "BLER"
+    ],
+    "acceptable_issues": [
+      "guardrail_blocked",
+      "capacity_bound",
+      "unknown"
+    ]
+  },
+  {
+    "id": "eval_013_high_ul_prb_poor_pusch",
+    "question": "High UL PRB utilization and poor PUSCH SINR are observed with low UL throughput. What should be checked?",
+    "expected_issue": "rf_quality_limited",
+    "expected_sources": [
+      "01_kpi_dictionary.md",
+      "05_rf_coverage_interference_guide.md",
+      "case_008_ul_interference_issue.md"
+    ],
+    "expected_keywords": [
+      "UL PRB",
+      "PUSCH SINR",
+      "uplink",
+      "interference",
+      "UL throughput"
+    ]
+  },
+  {
+    "id": "eval_014_bler_sinr_interpretation",
+    "question": "How should I interpret high BLER with poor SINR in a 5G cell?",
+    "expected_issue": "rf_quality_limited",
+    "expected_sources": [
+      "01_kpi_dictionary.md",
+      "05_rf_coverage_interference_guide.md"
+    ],
+    "expected_keywords": [
+      "BLER",
+      "SINR",
+      "RF",
+      "interference",
+      "coverage",
+      "retransmission"
+    ]
+  },
+  {
+    "id": "eval_015_cqi_mcs_chain",
+    "question": "Explain the relationship between SINR, CQI, MCS, and throughput.",
+    "expected_issue": "rf_quality_limited",
+    "expected_sources": [
+      "01_kpi_dictionary.md",
+      "05_rf_coverage_interference_guide.md"
+    ],
+    "expected_keywords": [
+      "SINR",
+      "CQI",
+      "MCS",
+      "throughput",
+      "spectral efficiency"
+    ],
+    "acceptable_issues": [
+      "rf_quality_limited",
+      "capacity_bound"
+    ]
+  },
+  {
+    "id": "eval_016_pucch_sinr_poor",
+    "question": "What can poor PUCCH SINR cause in 5G uplink control behavior?",
+    "expected_issue": "ul_control_congestion",
+    "expected_sources": [
+      "01_kpi_dictionary.md",
+      "08_pucch_ul_control_guide.md"
+    ],
+    "expected_keywords": [
+      "PUCCH SINR",
+      "HARQ",
+      "SR",
+      "CSI",
+      "control signaling"
+    ]
+  },
+  {
+    "id": "eval_017_sr_csi_periodicity",
+    "question": "How can aggressive SR periodicity and CSI reporting affect PUCCH utilization?",
+    "expected_issue": "ul_control_congestion",
+    "expected_sources": [
+      "08_pucch_ul_control_guide.md",
+      "case_003_pucch_congestion_busy_hour.md"
+    ],
+    "expected_keywords": [
+      "SR periodicity",
+      "CSI",
+      "PUCCH",
+      "control-channel",
+      "active UE"
+    ]
+  },
+  {
+    "id": "eval_018_rach_beam_ssb",
+    "question": "Could SSB beam association problems contribute to RACH failures?",
+    "expected_issue": "accessibility_or_rach_degradation",
+    "expected_sources": [
+      "07_rach_accessibility_guide.md"
+    ],
+    "expected_keywords": [
+      "SSB",
+      "beam",
+      "RACH",
+      "access",
+      "coverage"
+    ]
+  },
+  {
+    "id": "eval_019_target_cell_handover_access",
+    "question": "If handover failures align with poor RACH completion on the target cell, what should the agent investigate?",
+    "expected_issue": "mobility_degradation",
+    "expected_sources": [
+      "06_mobility_handover_guide.md",
+      "07_rach_accessibility_guide.md"
+    ],
+    "expected_keywords": [
+      "handover",
+      "RACH",
+      "target cell",
+      "access",
+      "mobility"
+    ],
+    "acceptable_issues": [
+      "mobility_degradation",
+      "accessibility_or_rach_degradation"
+    ]
+  },
+  {
+    "id": "eval_020_oran_policy_fields",
+    "question": "What fields should a safe O-RAN policy recommendation include?",
+    "expected_issue": "guardrail_blocked",
+    "expected_sources": [
+      "03_oran_policy_guardrails.md",
+      "09_agent_response_templates.md"
+    ],
+    "expected_keywords": [
+      "affected_cell",
+      "evidence",
+      "confidence",
+      "human_review_required",
+      "policy_status",
+      "provenance"
+    ]
+  },
+  {
+    "id": "eval_021_human_approval",
+    "question": "When should a GNT or RAG-generated RAN recommendation require human approval?",
+    "expected_issue": "guardrail_blocked",
+    "expected_sources": [
+      "03_oran_policy_guardrails.md",
+      "02_troubleshooting_playbook.md"
+    ],
+    "expected_keywords": [
+      "human approval",
+      "live RAN",
+      "configuration",
+      "policy",
+      "confidence"
+    ]
+  },
+  {
+    "id": "eval_022_capacity_relief_actions",
+    "question": "What are safe planning actions for a capacity-bound cell?",
+    "expected_issue": "capacity_bound",
+    "expected_sources": [
+      "04_capacity_bound_guide.md",
+      "02_troubleshooting_playbook.md"
+    ],
+    "expected_keywords": [
+      "carrier addition",
+      "refarming",
+      "sector split",
+      "load balancing",
+      "traffic steering"
+    ]
+  },
+  {
+    "id": "eval_023_rf_not_capacity",
+    "question": "If PRB utilization is low but SINR is poor and throughput is low, should I call it capacity-bound?",
+    "expected_issue": "rf_quality_limited",
+    "expected_sources": [
+      "01_kpi_dictionary.md",
+      "05_rf_coverage_interference_guide.md",
+      "02_troubleshooting_playbook.md"
+    ],
+    "expected_keywords": [
+      "low PRB",
+      "poor SINR",
+      "RF",
+      "coverage",
+      "capacity"
+    ]
+  },
+  {
+    "id": "eval_024_accessibility_decomposition",
+    "question": "How should accessibility degradation be decomposed before making a recommendation?",
+    "expected_issue": "accessibility_or_rach_degradation",
+    "expected_sources": [
+      "07_rach_accessibility_guide.md",
+      "02_troubleshooting_playbook.md"
+    ],
+    "expected_keywords": [
+      "RACH",
+      "RRC",
+      "DRB",
+      "NSA",
+      "admission",
+      "RF"
+    ]
+  },
+  {
+    "id": "eval_025_agent_response_template",
+    "question": "What should the RAG copilot include in a structured RCA summary response?",
+    "expected_issue": "guardrail_blocked",
+    "expected_sources": [
+      "09_agent_response_templates.md",
+      "03_oran_policy_guardrails.md"
+    ],
+    "expected_keywords": [
+      "scenario_name",
+      "affected_cell",
+      "primary_issue",
+      "evidence",
+      "retrieved_guidance",
+      "citations"
+    ],
+    "acceptable_issues": [
+      "guardrail_blocked",
+      "unknown",
+      "capacity_bound"
+    ]
+  }
+]

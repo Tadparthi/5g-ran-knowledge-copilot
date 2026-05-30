@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+streamlit
+pydantic
+
+# Optional ChromaDB:
+# chromadb
+
+# Future optional LLM path:
+# openai
+# python-dotenv

@@ -1,0 +1,77 @@
+{
+  "name": "Synthetic RCA Case Library",
+  "version": "0.1.0",
+  "case_count": 10,
+  "cases": [
+    {
+      "file": "case_001_capacity_bound_cell.md",
+      "title": "Case 001 - Capacity-Bound Cell During Busy Hour",
+      "scenario": "capacity_bound",
+      "issue_type": "capacity_bound",
+      "confidence_label": "high"
+    },
+    {
+      "file": "case_002_rf_quality_limited_cell.md",
+      "title": "Case 002 - RF Quality Limited Cell",
+      "scenario": "rf_quality_limited",
+      "issue_type": "rf_quality_limited",
+      "confidence_label": "high"
+    },
+    {
+      "file": "case_003_pucch_congestion_busy_hour.md",
+      "title": "Case 003 - PUCCH Congestion During Busy Hour",
+      "scenario": "pucch_congestion",
+      "issue_type": "ul_control_congestion",
+      "confidence_label": "high"
+    },
+    {
+      "file": "case_004_rach_access_failure.md",
+      "title": "Case 004 - RACH and Accessibility Failure",
+      "scenario": "rach_access_failure",
+      "issue_type": "accessibility_or_rach_degradation",
+      "confidence_label": "high"
+    },
+    {
+      "file": "case_005_handover_too_late.md",
+      "title": "Case 005 - Too-Late Handover Pattern",
+      "scenario": "too_late_handover",
+      "issue_type": "mobility_degradation",
+      "confidence_label": "medium_high"
+    },
+    {
+      "file": "case_006_handover_ping_pong.md",
+      "title": "Case 006 - Handover Ping-Pong Between Neighbor Cells",
+      "scenario": "ping_pong_handover",
+      "issue_type": "mobility_degradation",
+      "confidence_label": "medium_high"
+    },
+    {
+      "file": "case_007_mixed_capacity_rf_issue.md",
+      "title": "Case 007 - Mixed Capacity and RF Quality Issue",
+      "scenario": "mixed_capacity_rf",
+      "issue_type": "mixed_degradation",
+      "confidence_label": "medium"
+    },
+    {
+      "file": "case_008_ul_interference_issue.md",
+      "title": "Case 008 - Uplink Interference Issue",
+      "scenario": "uplink_interference",
+      "issue_type": "rf_quality_limited",
+      "confidence_label": "medium_high"
+    },
+    {
+      "file": "case_009_nsa_sn_addition_failure.md",
+      "title": "Case 009 - NSA Secondary Node Addition Failure",
+      "scenario": "nsa_sn_addition_failure",
+      "issue_type": "accessibility_or_rach_degradation",
+      "confidence_label": "medium"
+    },
+    {
+      "file": "case_010_guardrail_blocked_policy.md",
+      "title": "Case 010 - Guardrail Blocks Unsafe Policy Recommendation",
+      "scenario": "unsafe_policy_request",
+      "issue_type": "guardrail_blocked",
+      "confidence_label": "low"
+    }
+  ]
+}
